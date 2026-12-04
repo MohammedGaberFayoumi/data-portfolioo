@@ -1,0 +1,11 @@
+day_type,hour_band,rides,share
+Weekend / holiday,00-05 night,58650,5.9
+Weekend / holiday,06-09 morning,78370,7.8
+Weekend / holiday,10-15 midday,469779,47.0
+Weekend / holiday,16-19 evening,274148,27.4
+Weekend / holiday,20-23 late,119322,11.9
+Working day,00-05 night,47859,2.1
+Working day,06-09 morning,551372,24.1
+Working day,10-15 midday,535932,23.4
+Working day,16-19 evening,827021,36.1
+Working day,20-23 late,330226,14.4

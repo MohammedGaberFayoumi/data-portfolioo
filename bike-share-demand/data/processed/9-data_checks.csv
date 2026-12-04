@@ -1,0 +1,6 @@
+check,result
+duplicate rows,0
+empty cells,0
+cnt = casual + registered,0
+hourly rows sum to day.csv,0
+hourly records missing,165
