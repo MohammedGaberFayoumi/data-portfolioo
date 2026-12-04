@@ -1,0 +1,8 @@
+step,rows_after,rows_removed
+0. Raw rows,1067371,0
+1. After dropping exact duplicates,1033036,34335
+2. After dropping non-merchandise lines,1027236,5800
+3. After dropping write-offs and zero-price lines,1021272,5964
+4. After dropping fully reversed bulk orders,1021268,4
+5a. Sales lines (kept for analysis),1003355,0
+"5b. Cancellation lines (kept, analysed separately)",17913,0
