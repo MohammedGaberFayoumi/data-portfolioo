@@ -11,5 +11,6 @@ I work with data to answer business questions: cleaning messy records, analysing
 | Project | What it answers | Tools |
 |---|---|---|
 | [Online Retail II analysis](online-retail-analysis/README.md) | How the revenue of a UK online gift-ware retailer is spread across time, countries, products and customers, and how much is lost to cancellations. Built on two years of real transactions (1,067,371 rows), with every cleaning step counted and explained. | Python, pandas, Matplotlib, Jupyter |
+| [Bike share demand](bike-share-demand/README.md) | When a bike-share system is busy, how much of demand follows the weather, and how members and casual riders use it differently, with what that means for moving bikes. Built on two years of real hourly trips (17,379 records) from Capital Bikeshare in Washington DC. | Python, pandas, Matplotlib, Jupyter |
 
 Each project folder has its own README with the method, findings and limitations.
