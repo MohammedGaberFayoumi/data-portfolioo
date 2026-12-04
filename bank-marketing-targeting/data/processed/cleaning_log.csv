@@ -1,6 +1,0 @@
-step,rows
-Raw rows,41188
-Duplicates kept (no client ID),12
-'unknown' kept as category (cells),12718
-pdays=999 converted to flag,39673
-duration excluded from model,41188
