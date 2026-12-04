@@ -1,0 +1,32 @@
+# Depression Dataset — Student Mental Health Analysis
+
+## Question
+
+What share of surveyed students show signs of depression, and which factors are most associated with it?
+
+## Data
+
+- Student survey, 4,464 responses
+- 13 columns: Gender, Age, Family_background, Relationship_status, Marital_status, Living_style, Current_semester, CGPA, Friend_circle, Health_condition, Cost_without_study, Home_division, Depression
+- Target column: Depression (Yes / No)
+
+## Method
+
+1. Power Query: set data types, checked column quality, added Row_Index, Depression_Flag (1/0) and CGPA_Band
+2. Model: single table plus a _Measures table with total students, depressed students, depression rate and averages
+3. Analysis: Key influencers to rank factors, then rate-by-category charts
+
+## Findings
+
+- 1,201 of 4,464 students show depression, 26.9%
+- Health_condition is the strongest signal: Critical 4.75x, Abnormal 2.75x compared with the rest
+- Students with no friend circle: 1.43x
+- Living_style = Bachelor: 1.13x
+- CGPA shows no clean relationship; the first pass split it into very narrow bins, so it needs a banded column before any conclusion
+
+## Limits
+
+- This is association, not causation
+- Small groups such as Health_condition = Critical can produce extreme rates, so check counts before reporting
+- The data has no student ID, so rows are responses, not verified unique students
+
