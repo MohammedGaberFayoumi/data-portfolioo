@@ -1,15 +1,15 @@
-# Data Analysis Portfolio — Mohammed Gaber
+# Mohammed Gaber
 
-Data analyst working with Power BI, SQL, Excel and Python. Each project lives in its own folder, with the questions I asked, how I answered them and what the data showed.
+**Data Analyst**
+
+I work with data to answer business questions: cleaning messy records, analysing them, and reporting what the numbers do and do not show. Each project in this repository states its question, its data source, how the data was cleaned, the findings and the limits.
+
+**Tools:** Power BI · Excel · SQL · Python
 
 ## Projects
 
 | Project | What it answers | Tools |
 |---|---|---|
-| depression-analysis | What share of 4,464 students show depression, and which factors are most associated with it | Power BI, Power Query, DAX |
+| [Online Retail II analysis](online-retail-analysis/README.md) | How the revenue of a UK online gift-ware retailer is spread across time, countries, products and customers, and how much is lost to cancellations. Built on two years of real transactions (1,067,371 rows), with every cleaning step counted and explained. | Python, pandas, Matplotlib, Jupyter |
 
-## About
-
-- Focus: descriptive analysis, survey data, dashboards
-- Tools: Power BI (Power Query, DAX), SQL, Excel, Python
-- Contact: your email or LinkedIn
+Each project folder has its own README with the method, findings and limitations.
