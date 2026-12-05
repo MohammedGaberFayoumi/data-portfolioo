@@ -1,0 +1,7 @@
+volatile_acidity_group,colour,wines,average score
+under 0.3,Red,127,6.2
+under 0.3,White,3163,5.96
+0.3 to 0.45,Red,451,5.93
+0.3 to 0.45,White,1454,5.78
+0.45 and over,Red,1021,5.44
+0.45 and over,White,281,5.46

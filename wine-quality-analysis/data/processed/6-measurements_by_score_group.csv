@@ -1,0 +1,7 @@
+colour,score_group,alcohol,volatile_acidity,residual_sugar,total_sulfur_dioxide
+Red,4 or less,10.22,0.72,2.68,34.44
+Red,5 to 6,10.25,0.54,2.5,48.95
+Red,7 or more,11.52,0.41,2.71,34.89
+White,4 or less,10.17,0.38,4.82,130.23
+White,5 to 6,10.27,0.28,6.8,142.57
+White,7 or more,11.42,0.27,5.26,125.25
