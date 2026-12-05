@@ -1,0 +1,8 @@
+# Raw data is downloaded, not stored in the repo
+data/raw/
+
+# Jupyter and Python
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+.DS_Store
