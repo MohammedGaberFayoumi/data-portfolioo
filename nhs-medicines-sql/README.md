@@ -7,7 +7,7 @@ Two years of NHS trust-level medicines data, 7.65 million rows, answered with se
 | **£24.9bn** | **+11.7%** | **18.7%** |
 | spend in the twelve months to March 2026, up 8.8% on the year before | change in cost per unit, while the quantity issued fell 2.1% | of the whole bill sits in just ten drugs |
 
-![Monthly spend and cost per unit](images/01_monthly_spend.svg)
+![Monthly spend and cost per unit](images/1-01_monthly_spend.png)
 
 ## The data
 
@@ -291,7 +291,7 @@ What the query does. It ranks all 10,461 drugs by spend with ROW_NUMBER(), group
 
 Why it matters. The top 10 drugs are 18.7% of spend, the next 40 add 24.5%, and the 10,451 products below rank 500 are 13.7%. A contract strategy that only manages the top ten leaves most of the bill untouched.
 
-![Ten drugs are 18.7% of the bill](images/02_top_drugs.svg)
+![Ten drugs are 18.7% of the bill](images/2-02_top_drugs.png)
 
 ## What the seven queries say together
 
