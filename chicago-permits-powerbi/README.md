@@ -7,7 +7,7 @@ A Power BI report on eight years of Chicago building permits: where construction
 | **339,086** | **$55.6bn** | **27.2 days** |
 | permits issued 2016–2023 | reported construction cost | average time to issue a permit in 2023, up from 16.7 in 2016 |
 
-![Overview page](images/01_overview.svg)
+![Overview page](images/01_overview.png)
 
 ## The data
 
@@ -63,11 +63,11 @@ RETURN DIVIDE ( RunningTotal, CALCULATE ( [Reported Cost (clean)], ALLSELECTED (
 
 **Page 2, where the money goes.** Reported cost by community area against the number of permits in the same area, so the difference between volume and value is visible in one glance.
 
-![Where the money goes](images/02_where.svg)
+![Where the money goes](images/02_where.png)
 
 **Page 3, what gets built and how fast.** Cost by permit type next to average approval days by type, with the year-by-year trend underneath.
 
-![Types and speed](images/03_types_speed.svg)
+![Types and speed](images/03_types_speed.png)
 
 ## What the numbers say
 
