@@ -1,0 +1,82 @@
+-- Chicago building permits: every measure used on the three report pages.
+-- The model is FactPermits (one row per permit) with DimDate, DimPermitType,
+-- DimWorkType, DimCommunityArea and DimWard. DimDate is marked as the date table.
+
+Total Permits =
+COUNTROWS ( FactPermits )
+
+-- Reported cost as published. 63 permits report more than $100M each and carry
+-- $14.9bn, 21% of the total, including one $1bn renovation. They are excluded
+-- from the headline measure and kept visible in the data-quality note.
+Reported Cost =
+SUM ( FactPermits[reported_cost] )
+
+Reported Cost (clean) =
+CALCULATE (
+    [Reported Cost],
+    FILTER ( FactPermits, FactPermits[reported_cost] <= 100000000 )
+)
+
+Median Permit Cost =
+MEDIAN ( FactPermits[reported_cost] )
+
+Average Days to Issue =
+AVERAGE ( FactPermits[processing_days] )
+
+-- Time intelligence: the date table is marked, so these need no date arithmetic.
+Permits LY =
+CALCULATE ( [Total Permits], SAMEPERIODLASTYEAR ( DimDate[Date] ) )
+
+Permits YoY % =
+VAR Current = [Total Permits]
+VAR Prior = [Permits LY]
+RETURN DIVIDE ( Current - Prior, Prior )
+
+Reported Cost LY =
+CALCULATE ( [Reported Cost (clean)], SAMEPERIODLASTYEAR ( DimDate[Date] ) )
+
+Reported Cost YoY % =
+VAR Current = [Reported Cost (clean)]
+VAR Prior = [Reported Cost LY]
+RETURN DIVIDE ( Current - Prior, Prior )
+
+Average Days LY =
+CALCULATE ( [Average Days to Issue], SAMEPERIODLASTYEAR ( DimDate[Date] ) )
+
+-- Share of cost by the selected dimension, ignoring that dimension's filter.
+Cost Share % =
+DIVIDE (
+    [Reported Cost (clean)],
+    CALCULATE ( [Reported Cost (clean)], ALLSELECTED () )
+)
+
+-- Rank used on the community-area page, and the running share that proves
+-- three areas carry 44% of the money.
+Area Cost Rank =
+RANKX ( ALLSELECTED ( DimCommunityArea[community_area] ), [Reported Cost (clean)] )
+
+Cumulative Area Cost % =
+VAR ThisCost = [Reported Cost (clean)]
+VAR ThisRank = [Area Cost Rank]
+VAR RunningTotal =
+    SUMX (
+        FILTER (
+            ALLSELECTED ( DimCommunityArea[community_area] ),
+            [Area Cost Rank] <= ThisRank
+        ),
+        [Reported Cost (clean)]
+    )
+RETURN DIVIDE ( RunningTotal, CALCULATE ( [Reported Cost (clean)], ALLSELECTED () ) )
+
+-- Data quality, shown as a card on page 1.
+Permits Without Cost =
+CALCULATE (
+    [Total Permits],
+    FILTER ( FactPermits, ISBLANK ( FactPermits[reported_cost] ) || FactPermits[reported_cost] = 0 )
+)
+
+Permits Over 100M =
+CALCULATE (
+    [Total Permits],
+    FILTER ( FactPermits, FactPermits[reported_cost] > 100000000 )
+)
