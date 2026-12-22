@@ -6,6 +6,13 @@ An analysis of two years of hourly trips from Capital Bikeshare, the bike-share 
 
 The data is real: 17,379 hourly records covering 731 days of 2011 and 2012, with the weather recorded at the same hours.
 
+| | | |
+| --- | --- | --- |
+| **3,292,679** | **+64.4%** | **2.1%** |
+| rides over two years | growth in average daily rides, 2011 to 2012 | of a working day's rides happen before 6am |
+
+![Daily rides](images/01_daily_rides.png)
+
 ## Data
 
 - **Dataset:** Bike Sharing, UCI Machine Learning Repository
@@ -44,7 +51,6 @@ All numbers come from `analysis.ipynb`.
 
 **1. Demand repeats every season and grew by two thirds in a year.** The two years hold 3,292,679 rides: 2,672,662 registered (81.2%) and 620,017 casual (18.8%). The average day carried 3,406 rides in 2011 and 5,600 in 2012, +64.4%; on the months both years share (March to December) it went from 3,780 to 6,045 a day, +59.9%. The median day is 4,548 rides, and 94 days of 731 went above 7,000.
 
-![Daily rides](images/01_daily_rides.png)
 
 **2. A working day has two commute peaks, a weekend has one midday hump.** On working days rides peak at 08:00 (477 an hour) and 17:00 (525 an hour), and fall to 5 an hour at 03:00. Between midnight and 06:00 the system carries 2.1% of a working day's rides. Weekends and holidays peak once, at 13:00 (373 an hour), with a broad block from 10:00 to 17:00, and the night never stops: 00:00 to 02:00 carries 91, 70 and 53 rides an hour against 37, 17 and 9 on working days.
 
