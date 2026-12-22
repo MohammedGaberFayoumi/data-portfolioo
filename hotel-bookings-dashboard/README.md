@@ -2,12 +2,7 @@
 
 **The question.** Two Portuguese hotels took 119,210 bookings due to arrive between July 2015 and August 2017. 37.1% of them were cancelled. Which bookings cancel, and how much room revenue does that put at risk?
 
-| | | |
-| --- | --- | --- |
-| **119,210** | **37.1%** | **€16.7M** |
-| bookings between 2015 and 2017 | of them were cancelled | of booked room revenue at risk |
-
-The deliverable is one Excel workbook, `hotel-bookings-dashboard.xlsx`. Every summary number in it is a `COUNTIFS`/`SUMIFS` formula over the Bookings sheet, so it recalculates if the data changes. No Python is needed to read it.
+The deliverable is one Excel workbook, \`hotel-bookings-dashboard.xlsx\`. Every summary number in it is a \`COUNTIFS\`/\`SUMIFS\` formula over the Bookings sheet, so it recalculates if the data changes. No Python is needed to read it.
 
 ![Dashboard](images/dashboard.png)
 
@@ -15,7 +10,7 @@ The deliverable is one Excel workbook, `hotel-bookings-dashboard.xlsx`. Every su
 
 Antonio, N., de Almeida, A. & Nunes, L. (2019). *Hotel booking demand datasets*. Data in Brief 22, 41-49. DOI [10.1016/j.dib.2018.11.126](https://doi.org/10.1016/j.dib.2018.11.126), CC BY 4.0.
 
-The CSV used: <https://raw.githubusercontent.com/rfordatascience/tidytuesday/master/data/2020/2020-02-11/hotels.csv>
+The CSV used: 
 
 - 119,390 published rows: real bookings from a resort hotel in the Algarve and a city hotel in Lisbon.
 - 180 rows have no guest at all (adults, children and babies all zero). They are not bookings of anyone, so they were removed, leaving **119,210**.
@@ -23,9 +18,9 @@ The CSV used: <https://raw.githubusercontent.com/rfordatascience/tidytuesday/mas
 
 ## Method
 
-1. Clean the file: remove the 180 zero-guest rows, fill 4 missing `children` values with 0, keep every other row as published.
-2. Build two measures on the Bookings sheet: `nights = weekend nights + week nights`, `booking value = ADR × nights`.
-3. Summarise with `COUNTIFS`/`SUMIFS` on four sheets: by month, by segment, by lead time, by deposit type.
+1. Clean the file: remove the 180 zero-guest rows, fill 4 missing \`children\` values with 0, keep every other row as published.
+2. Build two measures on the Bookings sheet: \`nights = weekend nights + week nights\`, \`booking value = ADR × nights\`.
+3. Summarise with \`COUNTIFS\`/\`SUMIFS\` on four sheets: by month, by segment, by lead time, by deposit type.
 4. Put the five charts that answer the question on one page, with the numbers underneath.
 
 This is a descriptive project. It says where the cancellations sit. It does not predict which guest will cancel.
@@ -79,6 +74,14 @@ Each of these is a test, not a policy.
 4. **Check the commission cost of each channel.** Online travel agents bring 47% of bookings and 54% of the lost nights, but the file has no commission column, so this project cannot say whether they are worth it. That needs the finance side.
 5. **Protect August capacity first.** It is the month with the most bookings, the most nights lost and the highest value at risk.
 
+## What I'd look at next
+
+- **Use the special-requests column.** Every booking records how many special requests it carries, and the dashboard never touches it. Cancellation by number of requests is the cheapest test left in this file: either it adds a second strong signal next to lead time or it rules one out.
+- **Test whether lead time survives a segment split.** 57.0% on bookings made 180+ days ahead may be groups wearing a long lead time. Crossing lead time with market segment, and reading each segment on its own, would show whether a 30-day confirmation rule should target long lead times or group blocks.
+- **Prove the deposit flag is a recording artefact.** The 99.4% figure is an inference from the rate itself. Grouping non-refundable bookings by arrival month and by cancelled against not cancelled would show whether the flag clusters on the cancelled rows, which is the evidence the recommendation needs before anyone changes the PMS field.
+- **Read August as a rate, not only as a volume.** August is the largest month on bookings, room nights and value at risk. If its cancellation rate is close to the file average, the exposure is size rather than behaviour, and capacity protection matters more than a deposit rule; if the rate is also the highest, the month has a booking problem on top of a size problem.
+- **Bring in commission and occupancy.** Whether an OTA booking is worth its cancellations depends on the commission paid and on whether the freed room was resold. Neither column is in this file, so this is the one step that needs the hotels' finance and PMS reports.
+
 ## Limitations
 
 - Two hotels in one country, 2015-2017. This is not the Portuguese or the European market.
@@ -94,20 +97,20 @@ Each of these is a test, not a policy.
 2. Replace the rows on the Bookings sheet, keeping the same columns.
 3. Every number on the other sheets recalculates: they are formulas over that sheet, not pasted values.
 
-The workbook was built with Python and `xlsxwriter`; the shipped file needs no Python.
+The workbook was built with Python and \`xlsxwriter\`; the shipped file needs no Python.
 
 ## Repository layout
 
-```
+\`\`\`
 hotel-bookings-dashboard/
 ├── README.md
-├── hotel-bookings-dashboard.xlsx   # the deliverable
+├── hotel-bookings-dashboard.xlsx # the deliverable
 └── images/
-    └── dashboard.png               # page 1 of the workbook
-```
+ └── dashboard.png # page 1 of the workbook
+\`\`\`
 
-Sheets in the workbook: `Dashboard`, `By month`, `By segment`, `By lead time`, `Checks`, `Bookings` (119,210 rows, filterable), `Notes`.
+Sheets in the workbook: \`Dashboard\`, \`By month\`, \`By segment\`, \`By lead time\`, \`Checks\`, \`Bookings\` (119,210 rows, filterable), \`Notes\`.
 
 ## Tools
 
-Excel formulas (`COUNTIFS`, `SUMIFS`, `IFERROR`), native Excel charts, data validation of every figure against the source CSV, LibreOffice for the PDF render used in the image above.
+Excel formulas (\`COUNTIFS\`, \`SUMIFS\`, \`IFERROR\`), native Excel charts, data validation of every figure against the source CSV, LibreOffice for the PDF render used in the image above.
