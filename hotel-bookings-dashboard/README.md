@@ -76,7 +76,7 @@ Each of these is a test, not a policy.
 
 ## What I'd look at next
 
-- **Use the special-requests column.** Every booking records how many special requests it carries, and the dashboard never touches it. Cancellation by number of requests is the cheapest test left in this file: either it adds a second strong signal next to lead time or it rules one out.
+- **Use the special-requests column.** Every booking records how many special requests it carries, and none of the four summary sheets uses it. Cancellation by number of requests is the cheapest test left in this file: either it adds a second strong signal next to lead time or it rules one out.
 - **Test whether lead time survives a segment split.** 57.0% on bookings made 180+ days ahead may be groups wearing a long lead time. Crossing lead time with market segment, and reading each segment on its own, would show whether a 30-day confirmation rule should target long lead times or group blocks.
 - **Prove the deposit flag is a recording artefact.** The 99.4% figure is an inference from the rate itself. Grouping non-refundable bookings by arrival month and by cancelled against not cancelled would show whether the flag clusters on the cancelled rows, which is the evidence the recommendation needs before anyone changes the PMS field.
 - **Read August as a rate, not only as a volume.** August is the largest month on bookings, room nights and value at risk. If its cancellation rate is close to the file average, the exposure is size rather than behaviour, and capacity protection matters more than a deposit rule; if the rate is also the highest, the month has a booking problem on top of a size problem.
