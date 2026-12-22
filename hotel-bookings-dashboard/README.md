@@ -2,6 +2,11 @@
 
 **The question.** Two Portuguese hotels took 119,210 bookings due to arrive between July 2015 and August 2017. 37.1% of them were cancelled. Which bookings cancel, and how much room revenue does that put at risk?
 
+| | | |
+| --- | --- | --- |
+| **119,210** | **37.1%** | **€16.7M** |
+| bookings between 2015 and 2017 | of them were cancelled | of booked room revenue at risk |
+
 The deliverable is one Excel workbook, `hotel-bookings-dashboard.xlsx`. Every summary number in it is a `COUNTIFS`/`SUMIFS` formula over the Bookings sheet, so it recalculates if the data changes. No Python is needed to read it.
 
 ![Dashboard](images/dashboard.png)
