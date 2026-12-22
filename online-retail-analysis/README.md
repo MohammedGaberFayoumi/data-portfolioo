@@ -6,6 +6,13 @@ An analysis of two years of real transactions from a UK online gift-ware retaile
 
 Cleaning is the main part of this project. The raw file mixes sales with cancellations, postage, bank fees, bad-debt entries, stock write-offs, duplicates and sales without a customer ID. Every cleaning decision below has a row count and a reason.
 
+| | | |
+| --- | --- | --- |
+| **1,067,371** | **£18.93m** | **85.4%** |
+| transactions over two years | net revenue after cancellations | of net revenue comes from the UK |
+
+![Net revenue by month](images/01_monthly_net_revenue.png)
+
 ## Data
 
 - **Dataset:** Online Retail II, UCI Machine Learning Repository
@@ -42,7 +49,6 @@ All numbers come from `analysis.ipynb`.
 
 **1. Revenue is highly seasonal, with a September to November peak.** Gross sales were £19.40m and cancellations £0.47m, so net revenue was £18.93m. September to November produced 36.1% of net revenue in the first full year and 37.5% in the second. November alone was £1.39m in 2010 and £1.43m in 2011, against £525k in February 2010. Growth between the two comparable 12-month windows (Dec 2009 to Nov 2010, then Dec 2010 to Nov 2011) was modest: £9.16m to £9.33m, +1.9%.
 
-![Net revenue by month](images/01_monthly_net_revenue.png)
 
 **2. The UK is 85.4% of net revenue, and export revenue comes from few buyers.** Non-UK net revenue is £2.76m across 42 countries. The top 5 export markets make up 71.9% of it. EIRE earned £603k from only 3 customers with an ID, and the Netherlands £546k from 22. Germany (107 customers) and France (93) have a wider base. EIRE and the Netherlands depend on a handful of accounts.
 
