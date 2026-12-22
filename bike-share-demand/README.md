@@ -6,27 +6,20 @@ An analysis of two years of hourly trips from Capital Bikeshare, the bike-share 
 
 The data is real: 17,379 hourly records covering 731 days of 2011 and 2012, with the weather recorded at the same hours.
 
-| | | |
-| --- | --- | --- |
-| **3,292,679** | **+64.4%** | **2.1%** |
-| rides over two years | growth in average daily rides, 2011 to 2012 | of a working day's rides happen before 6am |
-
-![Daily rides](images/01_daily_rides.png)
-
 ## Data
 
 - **Dataset:** Bike Sharing, UCI Machine Learning Repository
 - **Citation:** Fanaee-T, H. (2013). *Bike Sharing* [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5W894
 - **Page:** https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset
-- **Content:** hourly and daily rental counts from the Capital Bikeshare system in Washington DC, 1 January 2011 to 31 December 2012, with weather, temperature, humidity and wind speed for each hour. `hour.csv` is the working file (17,379 rows); `day.csv` (731 rows) is used to check the hourly rows add up.
-- **Counts:** `cnt` is total rides; `casual` is single trips and day passes, `registered` is annual and monthly members. `cnt = casual + registered` in every row.
-- **Temperature:** `temp` and `atemp` are min-max scaled, not Celsius. The published scaling is (t - (-8)) / (39 - (-8)) for `temp` and (t - (-16)) / (50 - (-16)) for `atemp`, so Celsius is `47 x temp - 8`. The dataset readme's "divided to 41 (max)" is the width of the range without the offset; using it directly would put January at 8 C instead of 1 C.
+- **Content:** hourly and daily rental counts from the Capital Bikeshare system in Washington DC, 1 January 2011 to 31 December 2012, with weather, temperature, humidity and wind speed for each hour. \`hour.csv\` is the working file (17,379 rows); \`day.csv\` (731 rows) is used to check the hourly rows add up.
+- **Counts:** \`cnt\` is total rides; \`casual\` is single trips and day passes, \`registered\` is annual and monthly members. \`cnt = casual + registered\` in every row.
+- **Temperature:** \`temp\` and \`atemp\` are min-max scaled, not Celsius. The published scaling is (t - (-8)) / (39 - (-8)) for \`temp\` and (t - (-16)) / (50 - (-16)) for \`atemp\`, so Celsius is \`47 x temp - 8\`. The dataset readme's "divided to 41 (max)" is the width of the range without the offset; using it directly would put January at 8 C instead of 1 C.
 - **Seasons:** the readme labels them 1: spring to 4: winter, but January sits in season 1. Temperature settles it: winter averages 6.1 C and summer 25.2 C, so the labels here are 1 winter, 2 spring, 3 summer, 4 fall, as on the UCI variable table.
-- **License:** check the terms on the UCI page before reusing the data. The raw files are not stored in this repo; `scripts/download_data.py` fetches them.
+- **License:** check the terms on the UCI page before reusing the data. The raw files are not stored in this repo; \`scripts/download_data.py\` fetches them.
 
 ## Method
 
-1. Download the source zip and keep `hour.csv` and `day.csv` (`scripts/download_data.py`).
+1. Download the source zip and keep \`hour.csv\` and \`day.csv\` (\`scripts/download_data.py\`).
 2. Check the data before analysing it: duplicates, empty cells, whether the count columns agree, whether the hourly rows reproduce the daily totals, and whether every hour of the period is present.
 3. Derive the fields the questions need: a real timestamp, Celsius temperature, a day type (working day against weekend or holiday), five hour bands, and a comfortable-weather flag (10-30 C and no rain).
 4. Aggregate with pandas: mean rides per hour by day type and hour, average rides per day by month, per season, by weather category and temperature band, and casual and registered totals by segment.
@@ -39,18 +32,19 @@ The data is real: 17,379 hourly records covering 731 days of 2011 and 2012, with
 |---|---|
 | Duplicate rows | 0 |
 | Empty cells | 0 |
-| Rows where `cnt` is not `casual + registered` | 0 |
-| Days where the hourly rows do not sum to `day.csv` | 0 |
+| Rows where \`cnt\` is not \`casual + registered\` | 0 |
+| Days where the hourly rows do not sum to \`day.csv\` | 0 |
 | Missing hourly records | 165 of 17,544 (0.9%) |
 
 The file is clean, and the one gap is documented rather than filled: 165 hours are absent, 56 of them in January 2011 and 36 in October 2012 (the hurricane Sandy closure). Missing hours are excluded from averages, not imputed. The temperature conversion was checked once against ERA5 monthly means for Washington DC (Open-Meteo archive, 38.85 N, 77.04 W): the monthly averages agree within 0.7 C on average and within 2 C in winter.
 
 ## Findings
 
-All numbers come from `analysis.ipynb`.
+All numbers come from \`analysis.ipynb\`.
 
 **1. Demand repeats every season and grew by two thirds in a year.** The two years hold 3,292,679 rides: 2,672,662 registered (81.2%) and 620,017 casual (18.8%). The average day carried 3,406 rides in 2011 and 5,600 in 2012, +64.4%; on the months both years share (March to December) it went from 3,780 to 6,045 a day, +59.9%. The median day is 4,548 rides, and 94 days of 731 went above 7,000.
 
+![Daily rides](images/01_daily_rides.png)
 
 **2. A working day has two commute peaks, a weekend has one midday hump.** On working days rides peak at 08:00 (477 an hour) and 17:00 (525 an hour), and fall to 5 an hour at 03:00. Between midnight and 06:00 the system carries 2.1% of a working day's rides. Weekends and holidays peak once, at 13:00 (373 an hour), with a broad block from 10:00 to 17:00, and the night never stops: 00:00 to 02:00 carries 91, 70 and 53 rides an hour against 37, 17 and 9 on working days.
 
@@ -89,11 +83,19 @@ These follow from the numbers above. They are things to test, not conclusions th
 5. **Plan the year around September, not July.** September is the busiest month and winter carries 14% of annual rides, so capacity sized to July is idle by October.
 6. **Treat casual riders as their own segment.** They are 32% of weekend rides and 5% of the morning commute, concentrated in spring and summer. Growth in this period came from membership (+68% against +51%), so the two need different plans.
 
+## What I'd look at next
+
+- **Separate weather from season.** The +0.40 correlation with temperature pools summer hours, daytime hours and weekend hours. Comparing hours of the same day type and month, or fitting a small model with month, hour and weather together, would say how much of the 45% rain drop is weather and how much is the hours rain falls in. It needs only this file.
+- **Split the 64% growth into supply and appetite.** Capital Bikeshare was adding stations and bikes through both years, so part of the 2011 to 2012 increase is more capacity. The operator's published annual reports and system data give stations and docks by month, which would let the growth be read per bike in service instead of per system.
+- **Bound the 165 missing hours.** They sit mostly in January 2011 (56) and October 2012 (36, the Sandy closure). Recomputing the January average and the 2012 average with those hours bounded rather than dropped would show whether "every month of 2012 beat 2011" depends on the gap.
+- **Move from the system total to stations.** `hour.csv` is one number per hour, which is why the rebalancing advice is about when and not where. The operator publishes trip-level files with start and end stations; one year of those would turn "move bikes before 06:00" into the list of stations that empty out in the morning peak.
+- **Ask whether membership grew or members rode more.** Rides are counted, not riders, so +68.4% registered could be new members or the same people riding more. That distinction decides whether the plan is acquisition or retention, and it needs trip-level data to settle.
+
 ## Limitations
 
 - **Trips, not bikes.** The data counts rides, not the bikes and docks available. When a station is empty, the record shows a short trip or no trip, not the rider who gave up, so every peak here is a floor.
 - **Growth is partly supply.** Capital Bikeshare was adding stations and bikes through 2011 and 2012. Part of the 60% increase is more supply, not more appetite, and nothing here forecasts a later year.
-- **No station or route.** `hour.csv` is a system total per hour. The rebalancing guidance is about timing, not about which stations need bikes, which needs the trip-level files Capital Bikeshare publishes.
+- **No station or route.** \`hour.csv\` is a system total per hour. The rebalancing guidance is about timing, not about which stations need bikes, which needs the trip-level files Capital Bikeshare publishes.
 - **One weather reading for a whole city.** A single category and temperature per hour, with no wind direction and no precipitation amount.
 - **Association, not cause.** Temperature correlates with rides at +0.40, but hot hours are also summer hours, daytime hours and weekend hours. No test was run and no model was fitted, so nothing here isolates a single cause.
 - **Two years, one city, one system.** The seasonality is two winters and two summers; one mild winter would move the averages.
@@ -103,26 +105,26 @@ These follow from the numbers above. They are things to test, not conclusions th
 
 ## Reproduce
 
-```bash
+\`\`\`bash
 pip install -r requirements.txt
-python scripts/download_data.py      # writes data/raw/hour.csv and data/raw/day.csv
+python scripts/download_data.py # writes data/raw/hour.csv and data/raw/day.csv
 jupyter nbconvert --to notebook --execute --inplace analysis.ipynb
-```
+\`\`\`
 
 ## Repository layout
 
-```
+\`\`\`
 .
 ├── README.md
-├── analysis.ipynb          # checks, analysis and charts, executed
+├── analysis.ipynb # checks, analysis and charts, executed
 ├── requirements.txt
-├── .gitignore              # keeps the raw data out of git
+├── .gitignore # keeps the raw data out of git
 ├── scripts/
-│   └── download_data.py    # downloads the UCI source files
+│ └── download_data.py # downloads the UCI source files
 ├── data/
-│   └── processed/          # aggregate CSVs written by the notebook
-└── images/                 # charts used in this README
-```
+│ └── processed/ # aggregate CSVs written by the notebook
+└── images/ # charts used in this README
+\`\`\`
 
 ## Tools
 
